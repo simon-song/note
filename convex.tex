@@ -289,8 +289,9 @@ conclude that $C$ is closed.
 %%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{theorem}[Farkas's Lemma] \label{T:farkas}
 \footnote{Berkovitz, Convexity and Optimization in $R^n$, Theorem 5.1, 
-          pp.63-65; Roman, Advanced Linear Algebra, 3rd ed., Theorem 15.9, 
-          p.423}
+  pp.63-65; cf. Roman, Advanced Linear Algebra, 3rd ed., Theorem 15.9, p.423;
+  cf. Matoušek and Gärtner, Understanding and Using Linear Programming, 
+  Proposition 6.4.1, p.89}
 Let $A$ be an $m\times n$ matrix and let $b$ be a vector in $R^n$. Then one 
 and only one of the systems
 \begin{itemize}
@@ -301,7 +302,11 @@ has a solution.
 \end{theorem}
 %%%%%%%%%%%%%%%
 \begin{proof}
-First we suppose that $(2)$ has a solution. If $(1)$ also has a soultion, then
+\footnote{
+  cf. Matoušek and Gärtner, Understanding and Using Linear Programming, 
+  Section 6.5, pp.95-97
+}
+First we suppose that $(2)$ has a solution. If $(1)$ also has a solution, then
 \[
   \langle b,x \rangle = \langle A^T y, x \rangle = \langle y,Ax \rangle \le 0,
 \]
@@ -343,9 +348,13 @@ which does not hold for large $\lambda$. Thus $(1)$ has a solution.
 
 %%%%%%%%%%%%%%%
 \begin{proof}[Proof using Fourier-Motzkin elimination]
+\footnote{
+  cf. Matoušek and Gärtner, Understanding and Using Linear Programming, 
+  Section 6.7, pp.100-104
+}
 First we suppose that $(2)$ has a solution. 
 \footnote{This part is the same as the proof above.}
-If $(1)$ also has a soultion, then
+If $(1)$ also has a solution, then
 \[
   \langle b,x \rangle = \langle A^T y, x \rangle = \langle y,Ax \rangle \le 0,
 \]

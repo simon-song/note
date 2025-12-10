@@ -223,3 +223,175 @@ constrained nonlinear optimization problem:
   & 0\le w_{ij} \le 1, \qquad \forall i,j \notag \\
   & m_{ij} \le w_{ij} \le M_{ij}, \qquad \forall i,j \notag 
 \end{align*}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Loan cashflow under prepayment and default scenario}
+In this section we give a loan cashflow model under prepayment and default 
+scenario, adapted from Chapter 3 of \textit{Structed Finance Modeling with 
+Object-Oriented VBA} by Evan Tick, and \textit{Standard Formulas for the 
+Analysis of Mortgage-Backed Securities and Other Related Securities}
+by \textit{The Bond Market Association}.
+
+First we define notations:
+
+\begin{itemize}
+\item $N$, total number of payments
+\item $i$, index of payment
+\item $t(i)$, date of $i$-th payment
+\item $\tau(i)$, year fraction between dates $t(i-1)$ and $t(i)$
+\item $C$, coupon rate
+\item $\pi(i)$, conditional probability of prepayment
+\item $\lambda(i)$, conditional probability of delinquency
+% \item $\chi(i,j)$, cure speed rate at the $j$-th payment of the $i$-th payment
+% \item $\delta(i,j)$, conditional probability of default at the $j$-th payment 
+%       of the $i$-th payment
+\item $LossDelay$, delay of loss in number of payments
+\item $LossSeverity$, loss severity (equals to one minus recovery rate)
+\item $P(i)$, original schedule of principal payment
+\item $I(i)$, original schedule of interest payment
+\item $B(i)$, original schedule of outstanding balance 
+\item $amort(t_1,t_2)$, original amortization percentage, $t_1<t_2$
+\item $survival(t_1,t_2)$, original survival percentage, $t_1<t_2$
+\item $P_s(i)$, actual scheduled principal payment
+\item $I_s(i)$, actual interest payment
+\item $B_s(i)$, actual balance 
+\item $P_{perf}(i)$, scheduled principal payment from performing balance
+\item $I_{perf}(i)$, interest payment from performing balance
+\item $B_{perf}(i)$, performing balance
+\item $P_{prep}(i)$, prepayment principal
+\item $P_{dlc}(i)$, delinquency principal in the current period
+\item $P_{dlt}(i)$, accumulated delinquency principal
+\item $P_{dlr}(i)$, recovery of delinquency principal
+%\item $I_{dl}(i)$, delinquency interest
+%\item $P_{df}(i)$, default principal 
+\item $P_{adv}(i)$, advanced principal (by the servicer) for default
+\item $I_{adv}(i)$, advanced interest (by the servicer) for default
+\item $ADB(i)$, amortized default balance in recovery period
+\end{itemize}
+
+The original cashflow schedule can be calculated as follows, first define a
+variable $Y(i)$ satisfying
+\[
+  \frac{1}{Y(i)} = \sum_{j=i}^n \frac{1}{ \prod_{k=i}^j (1+C_k\times\tau(k)) }
+\]
+then we have
+\begin{align}
+  I(i) &= B(i-1)\times C\times \tau(i), \\
+  P(i) &= B(i-1)\times (Y(i)-C)\times \tau(i), \\
+  B(i) &= B(i-1) - P(i).
+\end{align}
+And the amortization percentage and survival percentage are given by:
+\begin{align}
+  amort(t_1,t_2) &= 1-\frac{B(t_2)}{B(t_1)} \\
+  survival(t_1,t_2) &= \frac{B(t_2)}{B(t_1)}
+\end{align}
+
+In case of prepayment, we have
+\begin{equation}
+  P_{prep}(i) = B_{perf}(i-1) \times survival(i-1,i) \times \pi(i).
+\end{equation}
+
+New default is given by
+\begin{equation}
+  P_{dlc}(i) = B_{perf}(i-1) \times \lambda(i) 
+\end{equation}
+
+A new default is delayed for a fixed number of periods $LossDelay$ and
+then the loss is realized. This delay models the foreclosure process.
+\begin{equation}
+  \bar{P}_{dlc}(i) = 
+    \begin{cases}
+      P_{dlc}(i-LossDelay), & i>LossDelay\\
+      0,  & \text{otherwise}
+    \end{cases}
+\end{equation}
+
+The servicer can advance interest and principal payments for defaulted loans
+over the period of time between when the default occurs and when a loss
+is realized. Thus Amortized default balance (ADB) and the principal loss
+are given by:
+\begin{align}
+  ADB(i) &= 
+    \begin{cases}
+      \bar{P}_{dlc}(i) \times survival(i-LossDelay-1,i-1), & \text{if P\&I are advanced}\\
+      \bar{P}_{dlc}(i)  & \text{otherwise}
+    \end{cases} \\
+  P_{loss}(i) &= min[ADB(i), \bar{P}_{dlc}(i)\times LossSeverity]
+\end{align}
+
+Principal payments are:
+\begin{align}
+  P_{perf}(i) &= (B_{perf}(i-1)-P_{dlc}(i)) \times amort(i-1,i), \\
+  %P_{adv}(i) &= (P_{dlt}(i-1)+P_{dlc}(i)-ADB(i)) \times amort(i-1,i) \\
+  P_{adv}(i) &= 
+    \begin{cases}
+      (P_{dlt}(i-1)+P_{dlc}(i)-ADB(i)) \times amort(i-1,i), & \text{if P\&I are advanced}\\
+      0,  & \text{otherwise}
+    \end{cases} \\
+  P_s(i) &= P_{perf}(i) + P_{adv}(i)
+\end{align}
+% where
+% \begin{equation}
+%   P_{adv}(i) = 
+%     \begin{cases}
+%       (P_{dlt}(i-1)+P_{dlc}(i)-ADB(i)) \times amort(i-1,i) & \text{if P\&I are advanced}\\
+%       0,  & \text{otherwise}
+%     \end{cases}
+% \end{equation}
+
+Recovery payment is:
+\begin{equation}
+  P_{dlr}(i) = ADB(i) - Loss(i).
+\end{equation}
+
+Accumulated default is:
+\begin{equation}
+  P_{dlt}(i) = max[0, P_{dlt}(i-1)+P_{dlc}(i)-P_{adv}(i)-ADB(i)]
+\end{equation}
+
+And the new balances are:
+\begin{align}
+  B_{perf}(i) &= max[0, B_{perf}(i-1)-P_{dlc}(i)-P_{perf}(i)-P_{prep}(i)]\\
+  B_s(i) &= max[0, B_s(i-1)-P_s(i)-P_{prep}(i)-ADB(i)]
+\end{align}
+
+The interest cashflows are:
+\begin{align}
+  I_{perf}(i) &= (B_{perf}(i-1)-P_{dlc}(i)) \times C \times \tau(i), \\
+  I_{adv}(i) &= 
+    \begin{cases}
+      (P_{dlt}(i-1)+P_{dlc}(i)) \times C \times \tau(i), & \text{if P\&I are advanced}\\
+      0,  & \text{otherwise}
+    \end{cases} \\
+  I_s(i) &= I_{perf}(i) + I_{adv}(i)
+\end{align}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Loan cashflow: generic setting}
+Take into account of possible irregualr periods, we have
+\footnote{cf. the documenation of FIS Balance Sheet Management}
+\begin{align}
+  \begin{cases}
+  I(i) &= B(i-1)\times C_i\times \tau(i), \\
+  P(i) &= Y(i)\times \tau'(i) - I(i), \\
+  B(i) &= B(i-1) - P(i).
+  \end{cases}
+\end{align}
+where $\tau_i$ is the accrual factor of the $i$-th period, $\tau'_i$
+is the accrual factor for principal payment, and $Y$ is the payment per
+year.
+
+Using the fact that $B_n=0$, we get the equation for $Y$:
+\[
+  \frac{B_{i-1}}{Y} 
+    =  \frac{\tau'_n}{\prod_{k=i}^n (1+C_k \tau_k)}
+     + \frac{\tau'_{n-1}}{\prod_{k=i}^{n-1} (1+C_k \tau_k)}
+     + \cdots
+     + \frac{\tau'_i}{1+C_i \tau_i}  
+\]
+i.e.
+\begin{equation}
+  \frac{B_{i-1}}{Y} 
+    = \sum_{j=i}^n \frac{\tau'_j}{\prod_{k=i}^j (1+C_k \tau_k)}
+\end{equation}
