@@ -1,0 +1,336 @@
+\chapter{Basic Ring Theory}
+
+\section{Basic Notions}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%        ring
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{definition}
+A \textbf{ring} \index{ring}
+\footnote{
+  Wisbauer, \textit{Foundations of Module and Ring Theory}, p.1.
+  Note that we do not require there is an unit element for 
+  multiplication.
+}
+is defined as a none-empty set $R$ with two compositions:
+addition $+:R\times R\to R$ and multiplication
+$\cdot:R\times R\to R$ with the following properties:
+for any $a,b,c\in R$
+\begin{enumerate}
+  \item[(A)] $(R,+)$ is an Abelian group, i.e.
+  \begin{enumerate}
+    \item[(A1)] $(a+b)+c=a+(b+c)$ (associativity of addition);
+    \item[(A2)] there exists $0\in R$ such that $a+0=0+a=a$  
+              (existance of zero);
+    \item[(A3)] there exists $-a\in R$ such that $a+(-a)=(-a)+a=0$
+              (existance of negative);
+    \item[(A4)] $a+b=b+a$ (commutativity of addition)
+  \end{enumerate}
+  \item[(B)] $(R,\cdot)$ is a semigroup, i.e.
+    $(ab)c=a(bc)$ (associativity of multiplication);
+  \item[(C)] $(a+b)c=ac+bc$ and $a(b+c)=ab+ac$ (distributivity).
+\end{enumerate}
+\end{definition}
+
+For nonempty subsets $A,B\subset R$, we define addition and multiplication as
+\[
+  A+B = \{ a+b: a\in A, b\in B \}
+\]
+\[
+  AB = \{ \sum_{i\le k} a_i b_i: a_i\in A, b_i\in B, k\in\mathbb{N} \}
+\]
+Note that both these set operations are associative, i.e.
+for each $A,B,C\subset R$:
+\[
+  (A+B)+C = A+(B+C)
+\]
+\[
+  (AB)C = A(BC)
+\]
+The second argument is valid because
+\[
+  (AB)C = \{ 
+    \sum_{i\le k} a_i b_i c_i: a_i\in A, b_i\in B, c_i\in C, k\in\mathbb{N} 
+    \}
+    = A(BC)
+\]
+
+% for any $y\in (AB)C$, there exists $k\in \mathbb{N}$ such that
+% \[
+%   y = \sum_{i\le k} x_i c_i
+% \]
+% where $x_i\in AB$ and $c_i\in C$, now $x_i$ is a finite sum of the form
+% \[
+%   x_i = \sum_{j\le l} a_{j,i} b_{j,i}, a_{j,i}\in A, b_{j,i}\in B
+% \]
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+%%      ideal
+%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{definition}
+Let $R$ be a ring, a subgroup $I$ of $(R,+)$ is called a
+\textbf{left ideal} \index{left ideal}
+\footnote{
+  Wisbauer, \textit{Foundations of Module and Ring Theory}, 1.1, p.2.
+}
+of $R$ if $RI\subset I$, and a
+\textbf{right ideal} \index{right ideal}
+if $IR\subset I$.
+$I$ is an 
+\textbf{ideal} \index{ideal}
+if it is both a left and right ideal.
+\end{definition}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+%%  ring homomorphism
+%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{definition}
+A map between rings $f:R\to S$ is called a
+\textbf{ring homomorphism} \index{ring homomorphism}
+\footnote{
+  Wisbauer, \textit{Foundations of Module and Ring Theory}, 1.2, p.2.
+}
+if for all $a,b\in R$,
+\[
+  f(a+b) = f(a) + f(b), \,   f(ab) = f(a) f(b).
+\]
+The 
+\textbf{kernel} \index{kernel}
+of homomorphism $f$ is defined as
+\[
+  \ker f = \{a\in R: f(a)=0 \}.
+\]
+\end{definition}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+%%     coset
+%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{definition}
+Let $I$ be an ideal in a ring $R$. If $a\in R$, then the
+\textbf{coset} \index{coset}
+\footnote{
+  Wisbauer, \textit{Foundations of Module and Ring Theory}, 1.2, p.3.;
+  Rotman, \textit{Advanced Abstract Algebra}, 3ed, Part 1, p.55
+}
+is the subset
+\[
+  a+I = \{ a+x: x\in I \}.
+\]
+The family of all cosets is denoted by $R/I$:
+\[
+  R/I = \{a+I: a\in R\}.
+\]
+\end{definition}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%  addition and multiplication of cosets
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{definition}
+\footnote{
+  Wisbauer, \textit{Foundations of Module and Ring Theory}, 1.2, p.3.;
+  Rotman, \textit{Advanced Abstract Algebra}, 3ed, Part 1, p.56
+}
+Let $R$ be a ring and $I$ be an ideal in $R$. Define addition
+and multiplication of the cosets by 
+\[
+  (a+I)+(b+I) = (a+b)+I
+\]
+and 
+\[
+  (a+I)(b+I) = ab+I
+\]
+for any $a,b\in R$.
+\end{definition}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%  addition and multiplication of cosets are well-defined
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{lemma}
+\footnote{
+  Wisbauer, \textit{Foundations of Module and Ring Theory}, 1.2, p.3.;
+  Rotman, \textit{Advanced Abstract Algebra}, 3ed, Part 1, Lemma A-3.39, p.56
+}
+Addition and multiplication $R/I \times R/I \to R/I$ are
+well-defined functions.
+\end{lemma}
+\begin{proof}
+Assume that $a,a',b,b'\in R$, and $a+I=a'+I$ and $b+I=b'+I$; 
+that is, $a-a'\in I$ and $b-b'\in I$.
+
+To see that addition is well-defined, we need to show that
+$a'+b'+I=a+b+I$. But 
+\[
+  (a'+b')-(a+b)= (a'-a)+(b'-b) \in I,
+\]
+as desired.
+
+To see that multiplication is well-defined, we need to show that
+$a'b'+I=ab+I$. But 
+\[
+  a'b'-ab=a'(b'-b)+(a'-a)b,
+\]
+since $b'-b\in I$, by definition of ideal $a'(b'-b)\in I$, similarly
+we have $(a'-a)b\in I$, hence $a'b'-ab\in I$ as desired.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%
+%%  ring of cosets 
+%%%%%%%%%%%%%%%%%%%%
+\begin{theorem}
+\footnote{
+  Wisbauer, \textit{Foundations of Module and Ring Theory}, 1.2, p.3.;
+  Rotman, \textit{Advanced Abstract Algebra}, 3ed, Part 1, Theorem A-3.40, p.56
+}
+If $I$ is an ideal in a ring $R$, then the family of cosets 
+$R/I$ is a ring and is called the
+\textbf{factor ring} \index{factor ring}
+of $R$ modulo $I$.
+\end{theorem}
+%%%%%%%%%%%%%%%
+\begin{proof}
+We need to verify each condition in the definition of ring.
+For any $a,b,c\in R$,
+\begin{enumerate}
+  \item[(A1)] Associativity of addition:
+  \begin{align*}
+    ((a+I)+(b+I))+(c+I) &= (a+b+I)+(c+I)  \\
+                        &= (a+b+c+I)      \\
+                        &= (a+I)+(b+c+I)  \\
+                        &= (a+I)+((b+I)+(c+I))
+  \end{align*}
+  \item[(A2)] Existance of zero (for addition).
+  Note that 
+  \[
+    (a+I)+(0+I)=a+I=(0+I)+(a+I).
+  \]
+  \item[(A3)] Existance of negative.
+  Note that 
+  \[
+    (a+I)+(-a+I)=0+I=(-a+I)+(a+I).
+  \]
+  \item[(A4)] Commutativity of addition.
+  Note that 
+  \[
+    (a+I)+(b+I)=a+b+I=b+a+I=(b+I)+(a+I).
+  \]
+  \item[(B)] Associativity of multiplication.
+  \begin{align*}
+    ((a+I)(b+I))(c+I) &= (ab+I)(c+I)  \\
+                      &= abc+I        \\
+                      &= (a+I)(bc+I)  \\
+                      &= (a+I)((b+I)(c+I))
+  \end{align*}
+  \item[(C)] Distributivity. Note that
+  \begin{align*}
+    ((a+I)+(b+I))(c+I) &= (a+b+I)(c+I)   \\
+                       &= (a+b)c+I       \\
+                       &= (ac+bc)+I      \\
+                       &= (ac+I)+(bc+I), 
+  \end{align*}
+  and
+  \begin{align*}
+    (a+I)((b+I)+(c+I)) &= (a+I)(b+c+I)   \\
+                       &= a(b+c)+I       \\
+                       &= (ab+ac)+I      \\
+                       &= (ab+I)+(ac+I).
+  \end{align*}
+\end{enumerate}
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%  canonical projection (or natural map)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{definition}
+\footnote{
+  Wisbauer, \textit{Foundations of Module and Ring Theory}, 1.2, p.3.;
+  Rotman, \textit{Advanced Abstract Algebra}, 3ed, Part 1, p.57, 
+  called natural map.
+}
+Let $I$ be an ideal in a ring $R$. The
+\textbf{canonical projection} \index{canonical projection}
+is the function $p_I:R\to R/I$, defined as $p_I(a)=a+I$
+for any $a\in R$.
+\end{definition}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%  canonical projection is a ring homomorphism
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{proposition}
+\footnote{
+  Wisbauer, \textit{Foundations of Module and Ring Theory}, 1.2, p.3.;
+  Rotman, \textit{Advanced Abstract Algebra}, 3ed, Part 1, Proposition A-3.41, p.57 
+}
+Let $I$ be an ideal in a ring $R$, then the canonical projection
+$p_I:R\to R/I$ is a ring homomorphism with $I=\ker p_I$.
+\end{proposition}
+%%%%%%%%%%%%%%%%%%%%%%
+\begin{proof}
+To see that $p_I$ is a ring homomorphism, note that for any $a,b\in R$, 
+we have
+\[
+  p_I(a) + p_I(b) = (a+I) + (b+I) = a+b+I = p_I(a+b),
+\]
+and
+\[
+  p_I(a) p_I(b) = (a+I)(b+I) = ab+I = p_I(ab).
+\]
+
+To verify that $I=\ker p_I$, first note that 
+\[
+  \ker p_I=\{x\in R:x+I=0+I\}.
+\]
+For any $x\in I$, $p_I(x)=x+I=0+I$, hence $x\in\ker p_I$,
+thus $I\subset \ker p_I$. To see the reverse inclusion, for any
+$x\in \ker p_I$, we have $p_I(x)=0+I$, hence $x+I=I$, thus $x=x+0\in I$,
+i.e. $\ker p_I\subset I$.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%    homomorphism theorem
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{theorem}[Homomorphism Theorem]
+\footnote{
+  Wisbauer, \textit{Foundations of Module and Ring Theory}, 1.2, p.3.;
+  cf. Rotman, \textit{Advanced Abstract Algebra}, 3ed, Part 1, 
+  Theorem A-3.43 (First Isomorphism Theorem), pp.58-59
+}
+If $f:R\to S$ is a ring homomorphism and $I$ an ideal of $R$
+with $I\subset \ker f$, then there is exactly one homomorphism
+$\bar{f}:R/I\to S$ with $f = \bar{f} \circ p_I$.
+If $I=\ker f$, then $\bar{f}$ is injective. If $f$ is surjective,
+then $\bar{f}$ is also surjective.
+\end{theorem}
+%%%%%%%%%%%%%%
+\begin{proof}
+We define $\bar{f}$ as $\bar{f}(a+I)=f(a)$ for any $a\in R$. 
+First we verify that $\bar{f}$ is well-defined. To see this, note 
+that for any $a,b\in R$ and $a+I=b+I$, we have 
+$a-b\in I\subset \ker f$, thus $f(a-b)=f(a)-f(b)=0$, i.e. $f(a)=f(b)$. 
+Hence
+\[
+  \bar{f}(a+I)=f(a)=f(b)=\bar{f}(b+I).
+\]
+
+Next we verify that $\bar{f}:R/I\to S$ is a ring homomorphism. 
+To see this, note that for any $a,b\in R$, 
+\[
+  \bar{f}(a+I)+\bar{f}(b+I)=f(a)+f(b)=f(a+b)=\bar{f}(a+b+I),
+\]
+and
+\[
+  \bar{f}(a+I) \bar{f}(b+I)=f(a) f(b)=f(ab)=\bar{f}(ab+I).
+\]
+
+Now if $I=\ker f$, then for any $a,b\in R$ and $a+I\neq b+I$ we have
+$a-b\notin I = \ker f$, hence $f(a-b)\neq 0$, thus
+\[
+  \bar{f}(a+I)-\bar{f}(b+I)=f(a)-f(b)=f(a-b)\neq 0,
+\]
+i.e. $\bar{f}$ is injective (i.e. one-to-one).
+
+Finally, if $f:R\to S$ is surjective, then for any $s\in S$, there
+exists $a\in R$ such that $f(a)=s$, hence there exists
+$a+I\in R/I$ such that $\bar{f}(a+I)=f(a)=s$, i.e.
+$\bar{f}:R/I\to S$ is surjective.
+\end{proof}
