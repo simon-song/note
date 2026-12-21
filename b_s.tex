@@ -21,6 +21,10 @@ formal multiplication rules
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Black-Scholes Formula}
+In this section we derive the Black-Scholes formula for pricing
+European options on non-dividend paying stock.
+\footnote{Hunt and Kennedy, Financial Derivatives in Theory and Practice, 
+    revised edition, Example 7.8, pp.150-151}
 
 Suppose the stock price $S_t$ and the price of zero-coupon bond $D_t$ satisfies
 \[
@@ -130,9 +134,58 @@ we get the Black-Scholes price of the European call option on stocks
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Black-Scholes with Continuous Dividend}
-Suppose the underlying is paying a continuous dividend, and let the dividend
-discount factor at time $t$ be $D_t^d$, then the price of the call option
-matures at $T$ with strike $K$ is
+Suppose the underlying stock is paying a continuous dividend, that is,
+the dividend payment made in the time interval $dt$ starting at time $t$
+is $q_t S_t dt$, where $q_t$ is the dividend rate.
+%\footnote{Baxter \& Rennie, Financial Calculus: An Introduction to 
+%  Derivative Pricing, 4.2, p. 107}
+The evolution of the dividend discount factor $D_t^d$ at time $t$ follows
+\[
+  dD_t^d = q_t D_t^d dt,
+\]
+
+The difficulty 
+\footnote{Baxter \& Rennie, Financial Calculus: An Introduction to 
+  Derivative Pricing, 4.2, p. 107; Etheridge, A Course in Financial Calculus,
+  5.4, p.126}
+we now face is that $\{S_t\}$ does not represent the true 
+worth of the asset: if we buy stock for price $S_0$ at time zero, when we
+sell it at time $t$, the value of it is not just $S_t-S_0$ but also the
+total accumulated dividends, i.e. $\{S_t\}$ is not tradable.
+%Let $X_t$ be the value of the portfolio holding one stock, then
+%\[
+%  dX_t = q_t S_t dt + dS_t,
+%\]
+
+To remedy this, note that $D_t^d S_t$ is tradable,
+\footnote{cf. Joshi, Concepts and Practice of Mathematical Finance, 5.10, p.122}
+\[
+  d(D_t^d S_t) = q_t D_t^d S_t dt + D_t^d dS_t,
+\]
+the first term being value from dividend payment, and the second being value from
+the price change of the stock. A trading strategy for this portfolio would be that 
+one reinvests the dividend payment received at time $t$ in the same stock (i.e. the 
+number of stocks becomes $D_{t+dt}^d$).
+
+%Now for a portfolio holding one stock at $t=0$, the value of this portfolio
+%at $t$ is $e^{qt} S_t$.
+%Given any portfolio $(\phi_t,\psi_t)$
+%of stocks and bonds, we have
+%\[
+%  dV_t = \phi_t dS_t + \phi_t q_t S_t dt + \psi_t D_t r_t dt,
+%\]
+Again we use the zero-coupon bond $D_t$ as the numeraire, then $D_t^d S_t/D_t$ is a 
+martingale under this measure $Q$, thus having zero drift, i.e.
+\[
+  d(D_t^d S_t D_t^{-1}) = (D_t^d S_t D_t^{-1}) \sigma dW_t,
+\]
+solving this, we have
+\[
+  \frac{D_T^d S_T}{D_T} = 
+    \frac{D_t^d S_t}{D_t} e^{ \sigma (W_T-W_t) - \frac{1}{2} \sigma^2 (T-t) }
+\]
+
+Then the price of the call option maturing at $T$ with strike $K$ is
 \begin{equation} \label{E:bs_div}
   C(t,T,\sigma,S_t,K) = S_t D_t^d \Phi(d_1) - K D_t \Phi(d_2),
 \end{equation}
