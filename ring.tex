@@ -289,7 +289,7 @@ i.e. $\ker p_I\subset I$.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%    homomorphism theorem
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{theorem}[Homomorphism Theorem]
+\begin{theorem}[Homomorphism Theorem] \label{T:homo}
 \footnote{
   Wisbauer, \textit{Foundations of Module and Ring Theory}, 1.2, p.3.;
   cf. Rotman, \textit{Advanced Abstract Algebra}, 3ed, Part 1, 
@@ -333,4 +333,96 @@ Finally, if $f:R\to S$ is surjective, then for any $s\in S$, there
 exists $a\in R$ such that $f(a)=s$, hence there exists
 $a+I\in R/I$ such that $\bar{f}(a+I)=f(a)=s$, i.e.
 $\bar{f}:R/I\to S$ is surjective.
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%    isomorphism theorem
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{theorem}[Isomorphism Theorem]
+\footnote{
+  Wisbauer, \textit{Foundations of Module and Ring Theory}, 1.2, p.3.;
+}
+Let $I,J$ be ideals in the ring $R$, then
+\begin{enumerate}
+  \item[(1)] If $I\subset J$, then $J/I$ is an ideal in $R/I$ and there
+  is a ring isomorphism
+  \[
+    (R/I)/(J/I) \simeq R/J.
+  \]
+  \item[(2)] There is a ring isomorphism
+  \footnote{
+    Some authors provide a similar version with subring and ideal, see
+    Adkins\&Weintraub, \textit{Algebra: An Approach via Module Theory}, 
+    Theorem (2.7), p.60; Hartley\&Hawkes, \textit{Rings, Modules and 
+    Linear Algebra}, Theorem 2.10, pp.23-24
+  }
+  \[
+    (I+J)/J \simeq I/(I\cap J).
+  \]
+\end{enumerate}
+\end{theorem}
+%%%%%%%%%%%%%%%%%%
+\begin{proof}
+\begin{enumerate}
+\item[(1)]
+First we verify that $J/I$ is an ideal in $R/I$. By definition
+\[
+  J/I = \{a+I: a\in J \},
+\] 
+\[
+  R/I = \{b+I: b\in R \}.
+\] 
+Hence for any $a\in J$ and any $b\in R$, we have
+$a+I\in J/I$, and $b+I\in R/I$.
+Since $J$ is an ideal in $R$, we have $ab\in J$ and $ba\in J$, hence
+\[
+  (a+I)(b+I)=ab+I \in J/I,
+\]
+and
+\[
+  (b+I)(a+I)=ba+I \in J/I,
+\]
+thus $J/I$ is an ideal in $R/I$.
+
+Define a function $f:R/I \to R/J$ by $f(a+I)=a+J$, now $f$ is a 
+well-defined ring homomorphism. To see that $f$ is well-defined, 
+note that for any $a,a'\in R$ such that $a+I=a'+I$, we have 
+$a-a'\in I$, hence $a+J=a'+J$ because $I\subset J$. To see that $f$ 
+is a ring homomorphism, note that for any $a,b\in R$, we have
+\[
+  f((a+I)+(b+I))=f((a+b)+I)=a+b+J=(a+J)+(b+J)=f(a+I)+f(b+I).
+\]
+and
+\[
+  f((a+I)(b+I))=f(ab+I)=ab+J=(a+J)(b+J)=f(a+I)f(b+I).
+\]
+It is easy to see that $f$ is surjective, now 
+\[
+  \ker(f) = \{a+I: a+J=J\}=\{a+I:a\in J\}=J/I,
+\]
+by Theorem \ref{T:homo}, there is a ring isomorphism
+\[
+  (R/I)/(J/I) \simeq R/J.
+\]
+
+\item[(2)] Consider a function $g:I\to (I+J)/J$ with 
+$g(a)=a+J$ for any $a\in I$, it is easy to see that $g$ is a ring
+homomorphism. And the kernel of this function is
+\[
+  \ker(g) = \{a\in I: a+J=0+J\} = \{a\in I: a\in J\} = I\cap J.
+\]
+
+Note that from defintion
+\[
+  (I+J)/J = \{a+J: a\in I+J\} = \{a+b+J: a\in I, b\in J\},
+\]
+Now function $g$ is surjective because for any $a+b+J\in (I+J)/J$ where
+$a\in I$ and $b\in J$, we have $a+b+J=a+J$, hence $g^{-1}(a+b+J)=a$.
+Thus by Theorem \ref{T:homo}, there is a ring isomorphism
+\[
+  (I+J)/J \simeq I/(I\cap J).
+\]
+
+
+\end{enumerate}
 \end{proof}
